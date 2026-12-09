@@ -1,0 +1,24 @@
+;; ShiftLefter config — the Conduit baseline project (sl-gvo7).
+;;
+;; One interface, :web via Etaoin (bundled; ChromeDriver resolves from
+;; ~/.shiftlefter/config.edn). :base-url is the Angular dev server the human
+;; runs (`cd ~/dev/conduit-angular && bun run start`); setup.clj owns the
+;; backend (reset + seed) and refuses to start if :4200 is not answering.
+;; Playwright is one line away: :adapter :playwright, with its three jars in
+;; sl/lib/ (README § Run).
+{:interfaces {:web {:type :web
+                    :adapter :etaoin
+                    :config {:base-url "http://localhost:4200"
+                             :headless true}}}
+
+ :runner {;; Domain actions are macros (data), never verbs. Fixed text today, so
+          ;; one "logs in" macro per seeded member — see macros/login.ini.
+          :macros {:enabled? true
+                   :registry-paths ["macros/login.ini"]}
+          ;; @blocked=<ref> renders as a link to the hub's spec file at the
+          ;; pinned commit (pin/README.md § The pin).
+          :ref-url "https://github.com/realworld-apps/realworld/blob/ebbcdeb8d55b42a3a613c787560498b8ef10003f/specs/e2e/{ref}"}
+
+ :enforcement {:unknown-subject   :error
+               :unknown-verb      :error
+               :unknown-interface :error}}

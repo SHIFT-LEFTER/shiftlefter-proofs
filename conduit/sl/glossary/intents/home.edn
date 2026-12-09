@@ -1,0 +1,44 @@
+;; Home — the feed page. Region: `/` (also `/?feed=following`, `/?page=N`,
+;; and the tag filter `/tag/:tag`, which this app serves from the same
+;; component — SELECTORS.md § Routes).
+;;
+;; arrivals: direct `/` (SELECTORS.md § Routes) · affordance Nav.home,
+;; Nav.brand (header.component.html). Query strings are state, not region
+;; (grammar.md § Location slots), so `should be on Home` holds on
+;; /?feed=following too.
+;;
+;; Selectors: SELECTORS.md § Feed & Articles, § Tags, § Pagination, and the
+;; Global Feed / Your Feed a.nav-link texts. The page buttons as a countable
+;; collection: Pages (pages.edn). The page links are <button class="page-link">
+;; (article-list.component.ts), picked by position; the active one by the
+;; `.page-item.active` class (SELECTORS.md § State Indicators).
+;;
+;; The article cards are Home's OWN collection again (sl-8c3l closed friction
+;; F11): an intent that owns a collection may bind its elements in any locator
+;; kind, so the text-anchored XPath tabs and the CSS card collection live in
+;; one intent, as the page is. The `:has(.preview-link)` on the selector
+;; excludes the app's "Loading articles..." placeholder, which is ALSO an
+;; .article-preview but has no .preview-link — without it a count taken
+;; during the load reads 1 (friction F12).
+{:intent "Home"
+ :location {:web {:path "/"}}
+ ;; landmark (sl-snuc, S11): the feed toggle renders in both nav states —
+ ;; the banner is visitor-only, so it cannot say "really on Home" for a member.
+ :landmark :feedToggle
+ :elements
+ {:banner           {:bindings {:web {:css ".banner"}}}
+  :feedToggle       {:bindings {:web {:css ".feed-toggle"}}}
+  :globalFeedTab    {:bindings {:web {:xpath "//div[contains(@class,'feed-toggle')]//a[contains(@class,'nav-link') and normalize-space(.)='Global Feed']"}}}
+  :yourFeedTab      {:bindings {:web {:xpath "//div[contains(@class,'feed-toggle')]//a[contains(@class,'nav-link') and normalize-space(.)='Your Feed']"}}}
+  :emptyFeedMessage {:bindings {:web {:css ".empty-feed-message"}}}
+  :popularTags      {:bindings {:web {:css ".sidebar .tag-list"}}}
+  :tagPills         {:bindings {:web {:css ".sidebar .tag-list .tag-pill"}}}
+  :dragonsTag       {:bindings {:web {:css ".sidebar .tag-list a.tag-pill[href='/tag/dragons']"}}}
+  :pagination       {:bindings {:web {:css ".home-page .pagination"}}}
+  :activePage       {:bindings {:web {:css ".home-page .pagination .page-item.active .page-link"}}}
+  :page1            {:bindings {:web {:css ".home-page .pagination .page-item:nth-child(1) .page-link"}}}
+  :page2            {:bindings {:web {:css ".home-page .pagination .page-item:nth-child(2) .page-link"}}}}
+ :collections
+ {:previews {:intent "Preview"
+             :selector {:web {:css ".home-page .article-preview:has(.preview-link)"}}
+             :cardinality :many}}}

@@ -1,0 +1,12 @@
+.beads/
+.cpcache/
+**/.DS_Store
+.nrepl-port
+.clj-kondo/.cache/
+.lsp
+.calva
+target/
+**/node_modules/
+.shiftlefter/
+CLAUDE.md
+**/.conduit-kill

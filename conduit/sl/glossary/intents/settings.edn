@@ -1,0 +1,20 @@
+;; Settings — region `/settings`.
+;; arrivals: direct `/settings` (SELECTORS.md § Routes; requireAuth — a
+;; visitor lands on Login) · affordance Nav.settings (authenticated nav),
+;; Profile.editProfileSettings (own profile).
+;; Selectors: SELECTORS.md § Form Inputs (name=image/username/email/password,
+;; textarea name=bio), buttons "Update Settings" and .btn-outline-danger
+;; ("Or click here to logout").
+{:intent "Settings"
+ :location {:web {:path "/settings"}}
+ :landmark :heading   ; h1 "Your Settings": a visitor is sent to Login, so Settings proves a member (sl-snuc)
+ :elements
+ {:heading       {:bindings {:web {:xpath "//h1[normalize-space(.)='Your Settings']"}}}
+  :image         {:bindings {:web {:css "input[name='image']"}}}
+  :username      {:bindings {:web {:css "input[name='username']"}}}
+  :bio           {:bindings {:web {:css "textarea[name='bio']"}}}
+  :email         {:bindings {:web {:css "input[name='email']"}}}
+  :password      {:bindings {:web {:css "input[name='password']"}}}
+  :update        {:bindings {:web {:xpath "//button[normalize-space(.)='Update Settings']"}}}
+  :logout        {:bindings {:web {:css "button.btn-outline-danger"}}}
+  :errorMessages {:bindings {:web {:css ".error-messages"}}}}}

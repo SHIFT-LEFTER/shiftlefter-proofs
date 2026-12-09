@@ -1,0 +1,36 @@
+;; Article — region `/article/:slug` (sl-ltlf closed friction F4: a `:name`
+;; segment matches any one non-empty segment, so `should be on Article`
+;; holds on every slug). Navigation to it stays by affordance — nothing in
+;; a step fills the slug (`opens the browser to Article` is a planning
+;; error by design). The page renders its meta block TWICE (banner + below
+;; the body), so every action binding is scoped to the .banner copy.
+;;
+;; arrivals: direct `/article/:slug` (SELECTORS.md § Routes; slugs carry a
+;; hash suffix, so the direct door is only reachable from a captured or
+;; known URL) · affordance Preview.readMore / Preview.title (feed cards on
+;; Home and Profile).
+;; Selectors: SELECTORS.md § Feed & Articles (.article-page, .article-meta,
+;; .article-content, .author), § Comments (.card:not(.comment-form)
+;; .card-block, .comment-form, .mod-options, textarea placeholder), texts
+;; "Edit Article", "Delete Article", "Post Comment", Follow/Unfollow,
+;; "Favorite Article"/"Unfavorite Article".
+{:intent "Article"
+ :location {:web {:path "/article/:slug"}}
+ :elements
+ {:page           {:bindings {:web {:css ".article-page"}}}
+  :title          {:bindings {:web {:css ".article-page .banner h1"}}}
+  :body           {:bindings {:web {:css ".article-content"}}}
+  :author         {:bindings {:web {:css ".banner .article-meta .author"}}}
+  ;; owner-only controls
+  :editLink       {:bindings {:web {:xpath "//div[contains(@class,'banner')]//a[contains(normalize-space(.),'Edit Article')]"}}}
+  :deleteButton   {:bindings {:web {:xpath "//div[contains(@class,'banner')]//button[contains(normalize-space(.),'Delete Article')]"}}}
+  ;; non-owner controls (text toggles Follow/Unfollow, Favorite/Unfavorite)
+  :followButton   {:bindings {:web {:xpath "//div[contains(@class,'banner')]//button[contains(normalize-space(.),'ollow')]"}}}
+  :favoriteButton {:bindings {:web {:xpath "//div[contains(@class,'banner')]//button[contains(normalize-space(.),'avorite')]"}}}
+  ;; comments
+  :commentForm    {:bindings {:web {:css ".comment-form"}}}
+  :commentBody    {:bindings {:web {:css "textarea[placeholder='Write a comment...']"}}}
+  :postComment    {:bindings {:web {:xpath "//button[normalize-space(.)='Post Comment']"}}}
+  ;; what a visitor sees instead of the form (the navbar's Sign in is outside .article-page)
+  :signInPrompt   {:bindings {:web {:xpath "//div[contains(@class,'article-page')]//a[normalize-space(.)='Sign in']"}}}}}
+;; The posted comments live in Comments (comments.edn).

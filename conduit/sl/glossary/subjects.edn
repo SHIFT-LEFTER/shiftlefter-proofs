@@ -1,0 +1,30 @@
+;; Subjects — who acts against Conduit.
+;;
+;; Two subject TYPES: a visitor (no session) and a member (logged in). The
+;; members are the seed's three users (pin/seed.sh; password conduit-pass1
+;; for all three).
+;;
+;; THE ARTICLE-OWNER RELATION is not a glossary construct (subjects carry
+;; :desc and :instances only — friction log F2). It is declared here in
+;; prose and CARRIED BY THE SEED:
+;;   alice   owns "How to train your dragon" and "Dragons on a budget"
+;;   bob     owns "Bob's first post"; favorited alice's dragon article;
+;;           follows alice
+;;   mallory owns nothing; commented on alice's dragon article
+;; Scenarios exercise the relation by contrast: the owner sees
+;; Article.editLink / Article.deleteButton, every other member does not.
+;;
+;; SESSIONS (derived denials, sl-49oy; groom ruling R6; keyed by interface
+;; since the stage 2 sitting's S10, sl-snuc): how the engine provisions a
+;; subject of each type when it probes a denial cell, per interface
+;; instance — the key is the config's :web. The visitor is an anonymous
+;; browser. The member's recipe is the existing login macro — the registry
+;; matches fixed text, so the macros are per-instance (friction F5 / F17)
+;; and the type-level recipe names alice; the matrix logs in once per TYPE,
+;; as one named person.
+{:subjects
+ {:visitor {:desc "An unauthenticated browser session. Sees Home, Sign in, Sign up; /editor and /settings redirect to Login."
+            :session {:web {:auth :none}}}
+  :member  {:desc "A registered, logged-in user. Each instance is its own browser session; see the owner relation above."
+            :instances [:alice :bob :mallory]
+            :session {:web {:auth {:macro ":member/alice logs in"}}}}}}

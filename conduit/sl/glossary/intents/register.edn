@@ -1,0 +1,15 @@
+;; Register — region `/register`.
+;; arrivals: direct `/register` (SELECTORS.md § Routes) · affordance
+;; Nav.signUp (visitor nav), Login.needAccount.
+;; Selectors: SELECTORS.md § Form Inputs (name=username/email/password), h1 "Sign up".
+{:intent "Register"
+ :location {:web {:path "/register"}}
+ :landmark :heading   ; h1 "Sign up" (sl-snuc)
+ :elements
+ {:heading       {:bindings {:web {:xpath "//h1[normalize-space(.)='Sign up']"}}}
+  :username      {:bindings {:web {:css "input[name='username']"}}}
+  :email         {:bindings {:web {:css "input[name='email']"}}}
+  :password      {:bindings {:web {:css "input[name='password']"}}}
+  :submit        {:bindings {:web {:css "button[type='submit']"}}}
+  :errorMessages {:bindings {:web {:css ".error-messages"}}}
+  :haveAccount   {:bindings {:web {:xpath "//a[normalize-space(.)='Have an account?']"}}}}}

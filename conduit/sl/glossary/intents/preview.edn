@@ -1,0 +1,16 @@
+;; Preview — one article card in a feed list (Home and Profile both carry
+;; the collection). No :root: the card is parent-anchored by .article-preview.
+;; Selectors: SELECTORS.md § Feed & Articles (.article-meta, .author,
+;; .preview-link, .tag-list) and § Buttons (.btn-outline-primary = favorite).
+{:intent "Preview"
+ ;; a parent-anchored card, never a region: the derived-denials bounds list it
+ ;; as a component, not as a region with no door (sl-49oy)
+ :reusable true
+ :elements
+ {:title          {:bindings {:web {:css ".preview-link h1"}}}
+  :description    {:bindings {:web {:css ".preview-link p"}}}
+  :readMore       {:bindings {:web {:css ".preview-link"}}}
+  :author         {:bindings {:web {:css ".article-meta .author"}}}
+  :date           {:bindings {:web {:css ".article-meta .date"}}}
+  :favoriteButton {:bindings {:web {:css ".article-meta button"}}}
+  :tags           {:bindings {:web {:css ".tag-list"}}}}}

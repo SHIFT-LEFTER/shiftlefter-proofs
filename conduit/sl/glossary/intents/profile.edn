@@ -1,0 +1,34 @@
+;; Profile — region `/profile/:username/*`: `/profile/:username` and its
+;; `/favorites` tab are ONE region (sl-ltlf closed friction F4 — the `:name`
+;; segment takes any username, the trailing `*` takes zero or more segments,
+;; so the bare profile and the favorites tab are both "on Profile"). Which
+;; profile is a literal assertion (`should be on '/profile/alice'`).
+;; Navigation to it stays by affordance or a literal quoted path — nothing
+;; in a step fills the username.
+;;
+;; arrivals: direct `/profile/:username` (SELECTORS.md § Routes) · affordance
+;; Nav.profile (own profile, authenticated nav), Preview.author and
+;; Article.author (any profile).
+;; Selectors: SELECTORS.md § Profile (.profile-page, .user-info, .user-img),
+;; "Edit Profile Settings" a, "Favorited" a, Follow/Unfollow button text.
+;;
+;; The profile's article cards are Profile's OWN collection again (sl-8c3l
+;; closed friction F11): text-anchored XPath elements and a CSS card
+;; collection in one intent. Placeholder excluded as on Home.
+{:intent "Profile"
+ :location {:web {:path "/profile/:username/*"}}
+ :elements
+ {:page                {:bindings {:web {:css ".profile-page"}}}
+  :userInfo            {:bindings {:web {:css ".user-info"}}}
+  :username            {:bindings {:web {:css ".user-info h4"}}}
+  :bio                 {:bindings {:web {:css ".user-info p"}}}
+  :avatar              {:bindings {:web {:css ".user-img"}}}
+  ;; "Follow <name>" / "Unfollow <name>" — one control, text toggles.
+  :followButton        {:bindings {:web {:xpath "//div[contains(@class,'user-info')]//button[contains(normalize-space(.),'ollow')]"}}}
+  :editProfileSettings {:bindings {:web {:xpath "//div[contains(@class,'user-info')]//a[contains(normalize-space(.),'Edit Profile Settings')]"}}}
+  :myPostsTab          {:bindings {:web {:xpath "//div[contains(@class,'profile-page')]//a[contains(@class,'nav-link') and normalize-space(.)='My Posts']"}}}
+  :favoritedTab        {:bindings {:web {:xpath "//div[contains(@class,'profile-page')]//a[contains(@class,'nav-link') and contains(normalize-space(.),'Favorited')]"}}}}
+ :collections
+ {:previews {:intent "Preview"
+             :selector {:web {:css ".profile-page .article-preview:has(.preview-link)"}}
+             :cardinality :many}}}

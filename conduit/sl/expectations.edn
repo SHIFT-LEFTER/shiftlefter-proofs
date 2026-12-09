@@ -1,0 +1,53 @@
+;; Denial expectations for the Conduit baseline — derived denials, declared
+;; shape (sl-xl0c, stage 2 sitting rulings S1–S5; first declared as sl-49oy
+;; under the superseded derive-from-the-suite rule R3; the controls moved
+;; into :allowed at sl-ilq3, ruling S18). VERTICAL only: the object
+;; axis (who owns which article) waits for sl-uu0z.
+;;
+;; WHO IS ALLOWED is the :allowed section, one line per page with a door —
+;; and, since S18, one line per CONTROL (a dotted key) saying who is SHOWN
+;; it; everything else is derived from it: every page × every declared
+;; subject type is a check — an allowed check for the types listed, a denial
+;; check (class from a row below, else :default) for the rest; every control
+;; × every type is a check — shown for the types listed, refused by
+;; :default :element for the rest. An absence counts only when some type's
+;; shown check saw the control in the same run (a wrong locator is absent
+;; for everyone). Article and Profile have parametric doors (/article/:slug,
+;; /profile/:username/*) and are "no instance" whether or not they are
+;; listed; the no-door intents (Nav, Comments, Pages) and the components
+;; (Comment, Page, Preview) are named in the bounds.
+;;
+;; What Conduit actually renders, probed 2026-11-03 with a headless browser
+;; against the pinned pair (the guards are in app.routes.ts):
+;;   - a VISITOR cold-loading /editor or /settings lands on /login with the
+;;     Sign in form rendered (requireAuth returns a UrlTree);
+;;   - a MEMBER cold-loading /login or /register is NOT redirected: that
+;;     guard returns false, Angular cancels the navigation, the URL falls
+;;     back to / and the router outlet stays EMPTY (no Home feed, no form);
+;;     an in-app navigation to /login is cancelled in place.
+;; Two denial shapes, so two classes. The fail-closed default is the
+;; redirect because every guarded region sends a stranger to Login; a
+;; control a type is not shown is simply not rendered (header.component.html's
+;; visitor nav state).
+{:expectations/version 1
+ :default {:expect :denied/redirect :element :denied/absent}
+ :denial-classes
+ {:denied/redirect  {:desc "sent to Login (requireAuth's UrlTree)"
+                     :signatures {:web {:url-not :region :region-visible "Login"}}}
+  :denied/cancelled {:desc "navigation cancelled: the URL falls back to / and nothing renders (the logged-in guard on Login/Register returns false, not a UrlTree)"
+                     :signatures {:web {:url-not :region}}}
+  :denied/absent    {:desc "the affordance is not rendered (header.component.html's visitor nav state)"
+                     :signatures {:web {:element-absent true}}}}
+ :allowed
+ {"Home"           :any
+  "Login"          #{:visitor}
+  "Register"       #{:visitor}
+  "Editor"         #{:member}
+  "Settings"       #{:member}
+  ;; the member's nav affordances: shown to a member, never to a visitor
+  "Nav.newArticle" #{:member}
+  "Nav.settings"   #{:member}}
+ :cells
+ [;; a logged-in member has no business on the auth forms; Conduit's answer is not the default redirect
+  {:region "Login"    :subject :member :expect :denied/cancelled}
+  {:region "Register" :subject :member :expect :denied/cancelled}]}

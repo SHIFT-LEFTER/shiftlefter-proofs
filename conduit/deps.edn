@@ -1,0 +1,11 @@
+;; The Conduit project's framework is the RELEASED ShiftLefter 0.5.8: the jar
+;; the install one-liner lands in sl/ (README § Run). `sl/sl run` runs that
+;; jar; this file points the Clojure CLI at the same jar, so `clj -M:demo` and
+;; an editor REPL run the same artifact. Fetch it first, or this file resolves
+;; nothing.
+;;
+;; :dev swaps in a ShiftLefter source checkout beside this repository (for
+;; framework development; `clj -M:dev:demo`). Never the committed default.
+{:deps {com.shift-lefter/shiftlefter {:local/root "sl/shiftlefter-v0.5.8.jar"}}
+ :aliases {:demo {:main-opts ["-m" "shiftlefter.core" "run" "sl/features/"]}
+           :dev  {:override-deps {com.shift-lefter/shiftlefter {:local/root "../../shiftlefter"}}}}}

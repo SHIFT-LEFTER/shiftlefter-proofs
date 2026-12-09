@@ -1,0 +1,21 @@
+;; Editor — region `/editor` (new article). Editing an existing article is
+;; `/editor/:slug`, the SAME component; a parametric spelling exists since
+;; sl-ltlf (`/editor/*` would cover both doors), but the new-article route
+;; stays the declared :location on purpose — "on Editor" here means the
+;; blank form — and the edit route is reached by affordance (Article.editLink).
+;;
+;; arrivals: direct `/editor` (SELECTORS.md § Routes; guarded by requireAuth —
+;; a visitor lands on Login) · affordance Nav.newArticle (authenticated nav);
+;; for `/editor/:slug`, Article.editLink.
+;; Selectors: SELECTORS.md § Form Inputs (name=title/description, textarea
+;; name=body, placeholder "Enter tags"), button "Publish Article", § Errors.
+{:intent "Editor"
+ :location {:web {:path "/editor"}}
+ :landmark :publish   ; the "Publish Article" button: a visitor never sees it, so Editor proves a member (sl-snuc)
+ :elements
+ {:title         {:bindings {:web {:css "input[name='title']"}}}
+  :description   {:bindings {:web {:css "input[name='description']"}}}
+  :body          {:bindings {:web {:css "textarea[name='body']"}}}
+  :tags          {:bindings {:web {:css "input[placeholder='Enter tags']"}}}
+  :publish       {:bindings {:web {:xpath "//button[normalize-space(.)='Publish Article']"}}}
+  :errorMessages {:bindings {:web {:css ".error-messages"}}}}}

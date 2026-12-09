@@ -1,0 +1,8 @@
+;; Comments — the posted comment cards under an article, as collections.
+;; An intent of its own, beside Article. Two views of the same cards: all of
+;; them, and the ones the current member may delete (they carry
+;; .mod-options — SELECTORS.md § Comments).
+{:intent "Comments"
+ :collections
+ {:posted    {:intent "Comment" :selector {:web {:css ".card:not(.comment-form)"}} :cardinality :many}
+  :deletable {:intent "Comment" :selector {:web {:css ".card:not(.comment-form):has(.mod-options)"}} :cardinality :many}}}

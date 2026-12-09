@@ -1,0 +1,10 @@
+;; Pages — the Home feed's page buttons as a collection, so a scenario can
+;; COUNT them (`should see 2 Pages.items[*] elements`): counts go through a
+;; collection, never an element (friction F13). An intent of its own, beside
+;; Home.
+;; Selectors: SELECTORS.md § Pagination (.pagination, .page-item).
+{:intent "Pages"
+ :collections
+ {:items {:intent "Page"
+          :selector {:web {:css ".home-page .pagination .page-item"}}
+          :cardinality :many}}}

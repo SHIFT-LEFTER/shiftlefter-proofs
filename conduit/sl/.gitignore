@@ -1,0 +1,8 @@
+# The released ShiftLefter, fetched by the install one-liner (README § Run).
+# Nothing it lands is committed: the launcher, the jar, the agent breadcrumb.
+/sl
+*.jar
+*.jsa
+agents-breadcrumb.md
+# Third-party jars a reader drops in (the Playwright backend's three).
+lib/

@@ -1,0 +1,16 @@
+;; Login — region `/login`.
+;; arrivals: direct `/login` (SELECTORS.md § Routes; also the redirect target
+;; of the requireAuth guard on /editor and /settings — app.routes.ts) ·
+;; affordance Nav.signIn (visitor nav), Register.haveAccount.
+;; Selectors: SELECTORS.md § Form Inputs (name=email/password), § Errors,
+;; h1 "Sign in".
+{:intent "Login"
+ :location {:web {:path "/login"}}
+ :landmark :heading   ; h1 "Sign in" — seeing it means the form page is really showing (sl-snuc)
+ :elements
+ {:heading       {:bindings {:web {:xpath "//h1[normalize-space(.)='Sign in']"}}}
+  :email         {:bindings {:web {:css "input[name='email']"}}}
+  :password      {:bindings {:web {:css "input[name='password']"}}}
+  :submit        {:bindings {:web {:css "button[type='submit']"}}}
+  :errorMessages {:bindings {:web {:css ".error-messages"}}}
+  :needAccount   {:bindings {:web {:xpath "//a[normalize-space(.)='Need an account?']"}}}}}

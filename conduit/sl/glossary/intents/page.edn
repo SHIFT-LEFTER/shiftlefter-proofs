@@ -1,0 +1,8 @@
+;; Page — one page button in the feed's pagination. Parent-anchored by
+;; .page-item (Pages.items); the button itself is .page-link.
+{:intent "Page"
+ ;; a parent-anchored card, never a region: the derived-denials bounds list it
+ ;; as a component, not as a region with no door (sl-49oy)
+ :reusable true
+ :elements
+ {:link {:bindings {:web {:css ".page-link"}}}}}

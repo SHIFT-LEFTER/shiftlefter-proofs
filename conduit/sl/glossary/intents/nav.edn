@@ -1,0 +1,24 @@
+;; Nav — the navbar, present on every page. It is the AFFORDANCE half of
+;; every region's arrivals: a member reaches Editor, Settings and Profile by
+;; clicking here; a visitor reaches Login and Register.
+;;
+;; Provenance (sl-f4rh: declared from the app's self-description, never read
+;; at run time): header.component.html renders three nav states —
+;;   unauthenticated: Home · Sign in · Sign up
+;;   authenticated:   Home · New Article · Settings · <user-pic> <username>
+;;   unavailable:     Home · New Article · Settings · "Connecting..."
+;; Selectors: SELECTORS.md § Layout & Navigation (.navbar, .navbar-brand,
+;; .nav-link, .user-pic) and § Required Text Content (Home a.nav-link).
+{:intent "Nav"
+ :elements
+ {:bar        {:bindings {:web {:css ".navbar"}}}
+  :brand      {:bindings {:web {:css ".navbar-brand"}}}
+  :home       {:bindings {:web {:xpath "//nav[contains(@class,'navbar')]//a[contains(@class,'nav-link') and normalize-space(.)='Home']"}}}
+  ;; visitor state
+  :signIn     {:bindings {:web {:xpath "//nav[contains(@class,'navbar')]//a[contains(@class,'nav-link') and normalize-space(.)='Sign in']"}}}
+  :signUp     {:bindings {:web {:xpath "//nav[contains(@class,'navbar')]//a[contains(@class,'nav-link') and normalize-space(.)='Sign up']"}}}
+  ;; member state
+  :newArticle {:bindings {:web {:xpath "//nav[contains(@class,'navbar')]//a[contains(@class,'nav-link') and contains(normalize-space(.),'New Article')]"}}}
+  :settings   {:bindings {:web {:xpath "//nav[contains(@class,'navbar')]//a[contains(@class,'nav-link') and contains(normalize-space(.),'Settings')]"}}}
+  :profile    {:bindings {:web {:css ".navbar a.nav-link:has(.user-pic)"}}}
+  :userPic    {:bindings {:web {:css ".navbar .user-pic"}}}}}

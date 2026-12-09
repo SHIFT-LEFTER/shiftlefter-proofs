@@ -1,0 +1,13 @@
+;; Comment — one posted comment card. Parent-anchored by Article.comments.
+;; Selectors: SELECTORS.md § Comments (.card-block, .comment-author-img,
+;; .mod-options). The footer carries two a.comment-author (avatar link, name
+;; link); the name is the second.
+{:intent "Comment"
+ ;; a parent-anchored card, never a region: the derived-denials bounds list it
+ ;; as a component, not as a region with no door (sl-49oy)
+ :reusable true
+ :elements
+ {:body   {:bindings {:web {:css ".card-block p"}}}
+  :author {:bindings {:web {:css ".card-footer a.comment-author:nth-of-type(2)"}}}
+  :avatar {:bindings {:web {:css ".comment-author-img"}}}
+  :delete {:bindings {:web {:css ".mod-options"}}}}}
